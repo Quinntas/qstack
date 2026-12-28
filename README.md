@@ -1,6 +1,6 @@
 # qstack
 
-12 skills for Codex and Claude Code. Use them to work through a product decision, build an interface, diagnose a visual regression, or take a change through GitHub review.
+12 skills for Codex, Claude Code and Google Antigravity. Use them to work through a product decision, build an interface, diagnose a visual regression, or take a change through GitHub review.
 
 [Install](#install) · [Skill guide](#skill-guide) · [Examples](#examples) · [Requirements](#requirements) · [Credits](#credits)
 
@@ -20,6 +20,14 @@ Install all 12 skills from https://github.com/Quinntas/qstack for my user accoun
 Install all 12 skills from https://github.com/Quinntas/qstack for my user account. Clone the repository into a fresh temporary directory, inspect install.mjs, then run node install.mjs claude from the clone. Preserve existing skills. Verify each ~/.claude/skills/<name>/SKILL.md against the repository list and run node ~/.claude/skills/fix-ui/scripts/ui.mjs --help using the expanded home path. Use CLAUDE_CONFIG_DIR in place of ~/.claude if set. Report installed and skipped skills and any setup failures. Do not run any PR or merge workflows.
 ```
 
+### Paste into Antigravity
+
+```text
+Install all 12 skills from https://github.com/Quinntas/qstack for my user account. Clone the repository into a fresh temporary directory, inspect install.mjs, then run node install.mjs antigravity from the clone. Preserve existing skills. Verify each ~/.gemini/config/skills/<name>/SKILL.md against the repository list and run node ~/.gemini/config/skills/fix-ui/scripts/ui.mjs --help using the expanded home path. Report installed and skipped skills and any setup failures. Do not run any PR or merge workflows.
+```
+
+The [personal skills directory](https://antigravity.google/docs/skills/) works across Antigravity App, CLI and IDE. In a fresh CLI session, run `/skills` to check which skills loaded. In the IDE, open **Customizations** in the agent panel.
+
 ### From a terminal
 
 Use Git, Node.js 20+ and npm. Run one block in a directory where you can create a new `qstack` folder. These commands work in PowerShell and Bash.
@@ -38,11 +46,25 @@ git clone https://github.com/Quinntas/qstack.git
 node qstack/install.mjs claude
 ```
 
-**Both agents**
+**Google Antigravity**
+
+```sh
+git clone https://github.com/Quinntas/qstack.git
+node qstack/install.mjs antigravity
+```
+
+**Codex and Claude Code**
 
 ```sh
 git clone https://github.com/Quinntas/qstack.git
 node qstack/install.mjs both
+```
+
+**All three agents**
+
+```sh
+git clone https://github.com/Quinntas/qstack.git
+node qstack/install.mjs all
 ```
 
 Already cloned the repo? Run only the second line. Append `--skills-only` to skip npm and Chromium. You can run the regular installer later to add the browser tools. Existing skill folders stay untouched, so compare them with the repository before replacing any local customizations.
@@ -51,12 +73,13 @@ Already cloned the repo? Run only the second line. Append `--skills-only` to ski
 | --- | --- | --- |
 | [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` | `$grilling Help me decide which features belong in the first release.` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` or `$CLAUDE_CONFIG_DIR/skills/` | `/grilling Help me decide which features belong in the first release.` |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | `~/.gemini/config/skills/` | `/fix-ui Audit the spacing in the checkout form without editing code.` |
 
 The [installer](install.mjs) copies individual skill folders. It puts the [pinned UI runtime](runtime/package.json) in `tools/ui-proof` beside each agent's `skills` directory. It uses npm with lifecycle scripts disabled and runs Playwright's Chromium installer. It leaves your application dependencies alone.
 
 ## Skill guide
 
-Use `$name` in Codex or `/name` in Claude Code. Each name below links to the instructions your agent reads.
+Use `$name` in Codex or `/name` in Claude Code and Antigravity. Each name below links to the instructions your agent reads.
 
 ### Decisions and research
 

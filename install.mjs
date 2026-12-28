@@ -10,12 +10,13 @@ import { execFileSync } from 'node:child_process';
 const root = fileURLToPath(new URL('.', import.meta.url));
 const args = process.argv.slice(2);
 const [agent, mode] = args;
-const help = 'Usage: node install.mjs codex|claude|both [--skills-only]';
+const help = 'Usage: node install.mjs codex|claude|antigravity|both|all [--skills-only]\n' +
+  '  both = Codex and Claude Code, all = all three agents';
 if (agent === '--help') {
   console.log(help);
   process.exit(0);
 }
-if (!['codex', 'claude', 'both'].includes(agent) ||
+if (!['codex', 'claude', 'antigravity', 'both', 'all'].includes(agent) ||
     (mode !== undefined && mode !== '--skills-only') || args.length > 2) {
   console.error(help);
   process.exit(2);
@@ -26,8 +27,11 @@ const names = readdirSync(join(root, 'skills'), { withFileTypes: true })
   .map(d => d.name).sort();
 
 const targets = new Set();
-if (agent !== 'claude') targets.add(join(homedir(), '.agents'));
-if (agent !== 'codex') targets.add(resolve(process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude')));
+if (['codex', 'both', 'all'].includes(agent)) targets.add(join(homedir(), '.agents'));
+if (['claude', 'both', 'all'].includes(agent)) {
+  targets.add(resolve(process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude')));
+}
+if (['antigravity', 'all'].includes(agent)) targets.add(join(homedir(), '.gemini', 'config'));
 
 function present(path) {
   return !!lstatSync(path, { throwIfNoEntry: false });
