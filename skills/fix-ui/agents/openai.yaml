@@ -1,0 +1,6 @@
+interface:
+  display_name: "Fix UI"
+  short_description: "Reproduce, repair and verify visual and interaction issues"
+  default_prompt: "Use $fix-ui to reproduce this UI problem, fix its cause and verify the same interaction before and after."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,14 @@
+{
+  "name": "codex-ui-proof",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@google/design.md": "0.5.0",
+    "@playwright/test": "1.63.0",
+    "axe-core": "4.14.1",
+    "impeccable": "4.13.21",
+    "layout-guards": "0.1.2"
+  }
+}

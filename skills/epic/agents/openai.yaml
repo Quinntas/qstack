@@ -1,0 +1,4 @@
+interface:
+  display_name: "Epic"
+  short_description: "Run an epic with one thread per sub-issue and one PR stack"
+  default_prompt: "Use $epic to build this epic: one thread per sub-issue, all PRs in one stack."

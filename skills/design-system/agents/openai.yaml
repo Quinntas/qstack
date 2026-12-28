@@ -1,0 +1,6 @@
+interface:
+  display_name: "Design System"
+  short_description: "Define product foundations, tokens and component behavior"
+  default_prompt: "Use $design-system to create or extend the design system for this app and verify it on representative screens."
+policy:
+  allow_implicit_invocation: true
