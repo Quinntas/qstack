@@ -1,0 +1,22 @@
+name: Proof cleanup
+
+# `publish` puts pictures on pr-assets/<branch>. They stay for 90 days after the pull request closes, as its record.
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  cleanup:
+    name: Delete old proof
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node scripts/agent.mjs sweep-proof --days 90
+        env:
+          GH_TOKEN: ${{ github.token }}

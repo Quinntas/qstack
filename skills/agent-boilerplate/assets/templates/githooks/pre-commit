@@ -1,0 +1,6 @@
+#!/bin/sh
+# Only what takes a second. The rest runs in `node scripts/agent.mjs check` and in CI.
+if command -v node >/dev/null 2>&1; then exec node scripts/agent.mjs hook; fi
+if command -v bun >/dev/null 2>&1; then exec bun scripts/agent.mjs hook; fi
+echo "Neither node nor bun is on PATH, so the commit cannot be checked." >&2
+exit 1

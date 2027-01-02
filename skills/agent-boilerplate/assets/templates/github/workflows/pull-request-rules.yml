@@ -1,0 +1,26 @@
+name: Pull request rules
+
+# Apart from Check because it also runs when the description or a label changes, which should not run the tests again.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-request-rules-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  proof:
+    name: Proof and baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The branch itself. The default is a merge with the base, whose files differ from the ones in the pictures.
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - run: node scripts/agent.mjs gate

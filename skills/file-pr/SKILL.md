@@ -38,6 +38,11 @@ command output, temporary test run before cleanup, scenario run, or
 before/after captures). When no permanent test cleared the repo's bar, write
 `Tests kept: none` and show the proof instead.
 
+If the repository has `scripts/agent.mjs`, use it for that section:
+`node scripts/agent.mjs check`, then `prove` or `shot` for the before and after
+pictures and clips, and `publish`, which uploads them and prints the Markdown.
+Look at every picture first. `docs/agent-tooling.md` there says which to use.
+
 End the description with the model name and harness that made the changes, for
 example `Created with <model> in <harness>.` Include subagent models that wrote
 part of the change. Use the human-readable model name reported by the harness,

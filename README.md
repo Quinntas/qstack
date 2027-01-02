@@ -1,6 +1,6 @@
 # qstack
 
-12 skills for Codex, Claude Code and Google Antigravity. Use them to work through a product decision, build an interface, diagnose a visual regression, or take a change through GitHub review.
+13 skills for Codex, Claude Code and Google Antigravity. Use them to work through a product decision, build an interface, diagnose a visual regression, take a change through GitHub review, or give a repository the checks and proof that let agents verify their own work.
 
 [Install](#install) · [Skill guide](#skill-guide) · [Examples](#examples) · [Requirements](#requirements) · [Credits](#credits)
 
@@ -11,19 +11,19 @@ Copy one of the prompts below into your agent, or run the [terminal commands](#f
 ### Paste into Codex
 
 ```text
-Install all 12 skills from https://github.com/Quinntas/qstack for my user account. Clone the repository into a fresh temporary directory, inspect install.mjs, then run node install.mjs codex from the clone. Preserve existing skills. Verify each ~/.agents/skills/<name>/SKILL.md against the repository list and run node ~/.agents/skills/fix-ui/scripts/ui.mjs --help using the expanded home path. Report installed and skipped skills and any setup failures. Do not run any PR or merge workflows.
+Install all 13 skills from https://github.com/Quinntas/qstack for my user account. Clone the repository into a fresh temporary directory, inspect install.mjs, then run node install.mjs codex from the clone. Preserve existing skills. Verify each ~/.agents/skills/<name>/SKILL.md against the repository list and run node ~/.agents/skills/fix-ui/scripts/ui.mjs --help using the expanded home path. Report installed and skipped skills and any setup failures. Do not run any PR or merge workflows.
 ```
 
 ### Paste into Claude Code
 
 ```text
-Install all 12 skills from https://github.com/Quinntas/qstack for my user account. Clone the repository into a fresh temporary directory, inspect install.mjs, then run node install.mjs claude from the clone. Preserve existing skills. Verify each ~/.claude/skills/<name>/SKILL.md against the repository list and run node ~/.claude/skills/fix-ui/scripts/ui.mjs --help using the expanded home path. Use CLAUDE_CONFIG_DIR in place of ~/.claude if set. Report installed and skipped skills and any setup failures. Do not run any PR or merge workflows.
+Install all 13 skills from https://github.com/Quinntas/qstack for my user account. Clone the repository into a fresh temporary directory, inspect install.mjs, then run node install.mjs claude from the clone. Preserve existing skills. Verify each ~/.claude/skills/<name>/SKILL.md against the repository list and run node ~/.claude/skills/fix-ui/scripts/ui.mjs --help using the expanded home path. Use CLAUDE_CONFIG_DIR in place of ~/.claude if set. Report installed and skipped skills and any setup failures. Do not run any PR or merge workflows.
 ```
 
 ### Paste into Antigravity
 
 ```text
-Install all 12 skills from https://github.com/Quinntas/qstack for my user account. Clone the repository into a fresh temporary directory, inspect install.mjs, then run node install.mjs antigravity from the clone. Preserve existing skills. Verify each ~/.gemini/config/skills/<name>/SKILL.md against the repository list and run node ~/.gemini/config/skills/fix-ui/scripts/ui.mjs --help using the expanded home path. Report installed and skipped skills and any setup failures. Do not run any PR or merge workflows.
+Install all 13 skills from https://github.com/Quinntas/qstack for my user account. Clone the repository into a fresh temporary directory, inspect install.mjs, then run node install.mjs antigravity from the clone. Preserve existing skills. Verify each ~/.gemini/config/skills/<name>/SKILL.md against the repository list and run node ~/.gemini/config/skills/fix-ui/scripts/ui.mjs --help using the expanded home path. Report installed and skipped skills and any setup failures. Do not run any PR or merge workflows.
 ```
 
 The [personal skills directory](https://antigravity.google/docs/skills/) works across Antigravity App, CLI and IDE. In a fresh CLI session, run `/skills` to check which skills loaded. In the IDE, open **Customizations** in the agent panel.
@@ -67,7 +67,7 @@ git clone https://github.com/Quinntas/qstack.git
 node qstack/install.mjs all
 ```
 
-Already cloned the repo? Run only the second line. Append `--skills-only` to skip npm and Chromium. You can run the regular installer later to add the browser tools. Existing skill folders stay untouched, so compare them with the repository before replacing any local customizations.
+Already cloned the repo? Run only the second line. Append `--skills-only` to skip npm and Chromium. You can run the regular installer later to add the browser tools. Existing skill folders stay untouched. To get a newer version, pull the repo and append `--update`: it replaces the skills that differ and moves each old copy to `skills-backup` beside `skills`, so local customizations are not lost.
 
 | Agent | User directory | Try it in a new session |
 | --- | --- | --- |
@@ -96,6 +96,30 @@ Use `$name` in Codex or `/name` in Claude Code and Antigravity. Each name below 
 | [design-system](skills/design-system/SKILL.md) | Extracts, extends or creates a design system around users, tasks and constraints. Connects brand decisions, semantic tokens, component behavior and representative states. | Establish a visual language or reconcile styling across an existing app. |
 | [create-ui](skills/create-ui/SKILL.md) | Builds a screen or flow around a specific role and task. Reuses project patterns and checks responsive behavior, loading, errors and recovery. | Implement a new workflow or redesign a substantial surface. |
 | [fix-ui](skills/fix-ui/SKILL.md) | Reproduces a reported issue, measures the cause and verifies the repair. Supports read-only audits, visual refinement and targeted fixes. | Investigate touching hover backgrounds, clipping, drifting alignment or a list that jumps on return. |
+
+### Repository setup
+
+| Skill | What it does | When to use it |
+| --- | --- | --- |
+| [agent-boilerplate](skills/agent-boilerplate/SKILL.md) | Adds one entry point, `node scripts/agent.mjs`, with checks, a local app, pull request proof, CI gates and evals. Keeps the tools the repository already has. | Prepare a repository for work by agents, or find out why they keep making the same mistake in it. |
+
+It runs only when you invoke it, and it has four modes:
+
+| Call | Result |
+| --- | --- |
+| `/agent-boilerplate` | Looks at the repository and its history, picks a size (`core`, `runnable` or `factory`), installs it, proves that each part works and opens a pull request. |
+| `/agent-boilerplate audit` | Changes nothing. Answers what an agent can verify today and names the five most useful changes. |
+| `/agent-boilerplate learn` | Reads your corrections from earlier sessions on your computer, and turns the ones that repeat into a type, a rule or a better script. |
+| `/agent-boilerplate upgrade` | Updates the shared engine and leaves your config and edits alone. |
+
+What a repository gets:
+
+- **Rules that teach.** Each says what to do instead. Uses that exist today are in a baseline that can only shrink.
+- **One verdict.** `check` runs the repository's own tools on what changed, names each failing test and says what did not run.
+- **A local app.** `up` starts it with made-up data, on ports of that checkout and without your shell's credentials.
+- **Proof in the pull request.** `prove` runs one flow on the old code and on the new. `publish` uploads desktop and phone
+  pictures and short clips, and CI refuses pictures taken before the last visible change.
+- **Evals.** Situations where agents failed, replayed in a clone that cannot push. They run only when you accept the cost.
 
 ### GitHub and review
 
@@ -129,6 +153,12 @@ $create-ui Build the freight calculator using our design system. Sales staff nee
 /fix-ui Audit only. The message actions look separated until I hover over them. Measure the visible gap at rest and on hover, inspect both controls, and show the affected widths before recommending a fix.
 ```
 
+**Find out what agents cannot verify.** This one changes nothing.
+
+```text
+/agent-boilerplate audit
+```
+
 **Keep the merge decision.**
 
 ```text
@@ -140,6 +170,7 @@ $create-ui Build the freight calculator using our design system. Sales staff nee
 - **UI checks** use Playwright, layout-guards, axe-core, Impeccable and Google DESIGN.md. See the [verification guide](skills/fix-ui/references/verify.md) for scoped scans, numbered overlays, state comparisons and authenticated tests. Review findings and captured images together. A clean scan alone cannot establish usability.
 - **Documentation lookup** uses `npx ctx7@latest` and network access. Keep credentials and private code out of lookup queries.
 - **GitHub work** requires the relevant repository permissions and GitHub tools or an authenticated `gh` CLI. Outside T3 Code the bundled [PR watcher](skills/babysit-pr/scripts/pr-wait) uses Python 3.10+ with `fcntl` on Linux, macOS or WSL. Its default ready condition expects a Greptile or Macroscope review. Use `--until green` for CI alone.
+- **agent-boilerplate** needs Git and Node.js 20+ or Bun in the repository it prepares, and adds no packages to it. Pictures need Playwright, from that repository or from this installer. Clips also need `ffmpeg`. `publish` and the CI gates work with GitHub.
 - **Host capabilities** vary. `epic` requires T3 Code's thread and stack tools. `council` requires delegation and access to its named models. `grilling` requests a subagent for fact finding. Some PR workflows reference a separate `leaving-pr-comments` helper which is outside this collection. Installing skills does not provision accounts, models or host tools.
 
 ## Credits

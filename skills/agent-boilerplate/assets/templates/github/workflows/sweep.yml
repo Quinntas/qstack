@@ -1,0 +1,40 @@
+name: Sweep
+
+# Opens every page of the real app and files one issue for each new defect. It reports and never blocks. After four runs,
+# look at how many of its issues were closed as "not planned", and fix the sweep or remove it if that is most of them.
+on:
+  schedule:
+    - cron: '43 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only list what it would file
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sweep:
+    name: Sweep every page
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+{{CI_SETUP}}
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/agent.mjs up
+      - run: node scripts/agent.mjs sweep ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sweep
+          path: .agent-work/app/*.log
+          include-hidden-files: true

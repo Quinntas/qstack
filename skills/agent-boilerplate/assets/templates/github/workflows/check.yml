@@ -1,0 +1,38 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [{{BRANCH}}]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The one check branch protection has to require. Another job goes in here too, or a pull request can skip it.
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+{{CI_SETUP}}
+      - name: The guards catch what they should
+        run: node scripts/agent.mjs selftest
+      - name: Check what changed
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: node scripts/agent.mjs check --base "$BASE"
+      - name: Check everything
+        if: github.event_name != 'pull_request'
+        run: node scripts/agent.mjs check --all

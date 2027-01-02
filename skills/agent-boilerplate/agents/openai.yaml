@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agent Boilerplate"
+  short_description: "Give a repo checks, a runnable app, PR proof and evals for agents"
+  default_prompt: "Use $agent-boilerplate to set up agent checks, a local app, pull request proof and rules in this repository."
+policy:
+  allow_implicit_invocation: false
